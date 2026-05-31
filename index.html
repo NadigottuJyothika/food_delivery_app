@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Delivery UI Clone</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-panel desktop-only">
+        <div class="brand-block">
+          <div class="brand-pill">🍔</div>
+          <div>
+            <p class="eyebrow">Food Delivery</p>
+            <h1>Urban Bites</h1>
+          </div>
+        </div>
+
+        <section class="summary-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Performance</p>
+              <h2>Live order pulse</h2>
+            </div>
+            <span class="status-dot active">●</span>
+          </div>
+          <p class="summary-copy">Realtime delivery insights with optimized rider routing and proven order fulfillment.</p>
+          <ul class="summary-stats">
+            <li><strong>24 min</strong><span>Avg. delivery</span></li>
+            <li><strong>92%</strong><span>On-time</span></li>
+            <li><strong>4.9</strong><span>Rated</span></li>
+          </ul>
+        </section>
+
+        <section class="summary-card muted">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Offers</p>
+              <h2>Today’s perks</h2>
+            </div>
+          </div>
+          <div class="coupon-chip">🎁 Save 20% on burgers</div>
+          <div class="coupon-chip">⚡ Free delivery over $35</div>
+          <div class="coupon-chip">⭐ VIP rewards +1 point</div>
+        </section>
+      </aside>
+
+      <main class="phone-frame">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Delivery to</p>
+            <h2>Downtown, San Francisco</h2>
+          </div>
+          <div class="avatar">JS</div>
+        </div>
+
+        <div class="page-wrapper">
+          <section class="page-section" id="homePage">
+            <section class="hero-card">
+              <div class="hero-copy" id="featuredVendorCopy">
+                <p class="eyebrow">Featured vendor</p>
+                <h3>Freshly crafted meals, delivered fast.</h3>
+                <p>From gourmet bowls to comfort food favorites — built for busy weekdays and late-night cravings.</p>
+              </div>
+              <div class="hero-graphic">
+                <div class="food-blob" id="heroFoodIcon">🍕</div>
+                <div class="hero-badge" id="heroRatingBadge">4.8 ★</div>
+              </div>
+            </section>
+
+            <section class="section-block restaurant-details" id="restaurantDetails">
+              <div class="restaurant-banner" id="restaurantBanner"></div>
+              <div class="restaurant-detail-copy">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">Restaurant</p>
+                    <h3 id="restaurantName">Bistro 24</h3>
+                  </div>
+                  <span class="pill-tag" id="restaurantRating">4.9 ★</span>
+                </div>
+                <p id="restaurantCuisine">Italian • 4.9</p>
+                <p class="restaurant-description" id="restaurantDescription">Handmade pasta, creamy sauces, and crisp artisan pizzas crafted daily.</p>
+                <div class="restaurant-meta-row">
+                  <span class="detail-tag" id="restaurantDelivery">15–20 min</span>
+                  <span class="detail-tag" id="restaurantCategory">Italian</span>
+                </div>
+                <div class="popular-dishes" id="popularDishes"></div>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Quick pick</p>
+                  <h3>Popular dishes</h3>
+                </div>
+              </div>
+              <div id="homeMenuPreview" class="menu-list"></div>
+            </section>
+          </section>
+
+          <section class="page-section hidden" id="searchPage">
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Search</p>
+                  <h3>Find your next meal</h3>
+                </div>
+              </div>
+              <div class="discovery-controls">
+                <div class="search-bar">
+                  <span class="search-icon">🔎</span>
+                  <input type="text" id="restaurantSearch" placeholder="Search restaurants or cuisines" />
+                </div>
+                <div id="filterChips" class="filter-chips"></div>
+                <div class="sort-row" style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+                  <label for="sortSelect" class="eyebrow" style="margin:0; font-size:0.62rem; color:var(--muted)">Sort</label>
+                  <select id="sortSelect" aria-label="Sort restaurants">
+                    <option value="default">Recommended</option>
+                    <option value="rating_desc">Highest rating</option>
+                    <option value="delivery_asc">Fastest delivery</option>
+                    <option value="cuisine_az">Cuisine A–Z</option>
+                    <option value="name_az">Name A–Z</option>
+                  </select>
+                </div>
+              </div>
+              <div id="restaurants" class="restaurant-list"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Menu</p>
+                  <h3>Restaurant menu</h3>
+                </div>
+                <span class="pill-tag">Live</span>
+              </div>
+              <div id="menu" class="menu-list"></div>
+            </section>
+          </section>
+
+          <section class="page-section hidden" id="cartPage">
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Cart</p>
+                  <h3>Review your order</h3>
+                </div>
+              </div>
+              <div class="order-summary" id="cartSummary"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="coupon-area">
+                <input type="text" id="couponInput" placeholder="Coupon code" />
+                <button id="applyCouponBtn" class="secondary-btn">Apply</button>
+              </div>
+            </section>
+
+            <section class="section-block payment-section">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Payment</p>
+                  <h4>Select payment style</h4>
+                </div>
+              </div>
+              <div class="payment-options" id="cartPaymentOptions"></div>
+            </section>
+
+            <div class="bottom-actions">
+              <button id="reviewPaymentBtn" class="primary-btn">Proceed to payment</button>
+            </div>
+          </section>
+
+          <section class="page-section hidden" id="paymentPage">
+            <section class="section-block payment-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Payment gateway</p>
+                  <h3>Complete your order</h3>
+                </div>
+              </div>
+              <div class="payment-summary" id="paymentSummary"></div>
+            </section>
+
+            <section class="section-block payment-section">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Choose</p>
+                  <h4>Payment method</h4>
+                </div>
+              </div>
+              <div class="payment-options" id="paymentOptions"></div>
+            </section>
+
+            <div class="bottom-actions">
+              <button id="confirmPaymentBtn" class="primary-btn">Confirm payment</button>
+            </div>
+          </section>
+
+          <section class="page-section hidden" id="confirmationPage">
+            <section class="section-block order-confirmation-card" id="confirmationCard">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Confirmed</p>
+                  <h3>Order complete</h3>
+                </div>
+              </div>
+              <div class="confirmation-copy" id="confirmationDetails"></div>
+            </section>
+            <div class="bottom-actions">
+              <button id="trackOrderBtn" class="primary-btn">Track your order</button>
+            </div>
+          </section>
+
+          <section class="page-section hidden" id="ordersPage">
+            <section class="section-block tracking-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Orders</p>
+                  <h3>Live delivery status</h3>
+                </div>
+              </div>
+              <div class="tracking-timeline" id="trackingTimeline"></div>
+              <div class="tracking-meta" id="trackingMeta">
+                <div class="progress">
+                  <div class="progress-bar" id="deliveryProgress"></div>
+                </div>
+                <div class="rider-info" id="riderInfo"></div>
+                <div class="eta-info" id="etaInfo"></div>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">History</p>
+                  <h3>Previous orders</h3>
+                </div>
+              </div>
+              <div id="history" class="history-list"></div>
+            </section>
+          </section>
+
+          <section class="page-section hidden" id="profilePage">
+            <section class="section-block profile-card">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Profile</p>
+                  <h3>User account</h3>
+                </div>
+              </div>
+              <div class="profile-copy" id="profileInfo"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Saved</p>
+                  <h3>Delivery addresses</h3>
+                </div>
+              </div>
+              <div id="addressList" class="profile-list"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Saved</p>
+                  <h3>Payment methods</h3>
+                </div>
+              </div>
+              <div id="paymentMethodList" class="profile-list"></div>
+            </section>
+          </section>
+
+          <section class="page-section hidden" id="favoritesPage">
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Favorites</p>
+                  <h3>Saved restaurants & dishes</h3>
+                </div>
+              </div>
+              <div class="favorites-section">
+                <h4>Favorite Restaurants</h4>
+                <div id="favRestaurants" class="restaurant-list"></div>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">Saved dishes</p>
+                  <h3>Favorite food items</h3>
+                </div>
+              </div>
+              <div id="favItems" class="menu-list"></div>
+            </section>
+          </section>
+        </div>
+
+        <nav class="bottom-nav">
+          <button class="nav-item active" data-view="home">Home</button>
+          <button class="nav-item" data-view="search">Search</button>
+          <button class="nav-item" data-view="favorites">Favorites</button>
+          <button class="nav-item" data-view="cart">Cart</button>
+          <button class="nav-item" data-view="orders">Orders</button>
+          <button class="nav-item" data-view="profile">Profile</button>
+        </nav>
+      </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <datalist id="searchSuggestions"></datalist>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
